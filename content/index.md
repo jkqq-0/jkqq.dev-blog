@@ -12,3 +12,5 @@ Feel free to add my RSS Feed. There are two. One tracks everything, and one trac
 
 - [Posts Feed](https://jkqq.dev/posts.xml)
 - [Everything](https://jkqq.dev/index.xml)
+
+Every word on this site is [AI:0](https://0rwx.com/).
