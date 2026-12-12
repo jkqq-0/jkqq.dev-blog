@@ -1,9 +1,9 @@
 ---
 title: Knightsky
 ---
-I just finished my first quarter at UCSD as a MS student in the CSE department. I had the pleasure of taking [Thomas Powell's]([https://bsky.app/profile/tpowell.bsky.social](https://bsky.app/profile/tpowell.bsky.social)) CSE 210 Software Engineering course. My team and I developed a decentralized chess application called [Knightsky](https://knightsky.app). Try it out! You can sign in with your atproto DID (like a Bluesky handle) and send invite links to other handles! There's also local multiplayer and a bot game.
+I just finished my first quarter at UCSD as a MS student in the CSE department. I had the pleasure of taking [Thomas Powell's](https://bsky.app/profile/tpowell.bsky.social) CSE 210 Software Engineering course. My team and I developed a decentralized chess application called [Knightsky](https://knightsky.app). Try it out! You can sign in with your atproto DID (like a Bluesky handle) and send invite links to other handles! There's also local multiplayer and a bot game.
 
-Shoutout to my teammates whose made this possible. Some of them are pictured below.[^1] It was a great quarter, and a pleasure working with them. You can check out the codebase [here]([Bros-Writing-Code/knightsky: AT Protocol Client-Side Chess Application](https://github.com/Bros-Writing-Code/knightsky)). 
+Shoutout to my teammates whose made this possible. Some of them are pictured below.[^1] It was a great quarter, and a pleasure working with them. You can check out the codebase [here](https://github.com/Bros-Writing-Code/knightsky). 
 
 ![[IMG_2625.jpg]]
 
