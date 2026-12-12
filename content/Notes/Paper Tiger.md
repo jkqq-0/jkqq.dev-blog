@@ -1,0 +1,19 @@
+---
+title: Paper Tiger
+tags:
+  - movies
+bluesky: James Gray's new crime thriller is more of a family drama, but that's what I liked about it.
+---
+James Gray's *Paper Tiger* just released about a month ago. Starring Miles Teller, Scarlett Johansson, and Adam Driver, *Paper Tiger* is a story about two brothers in 1986 Queens who think they can make some money helping some Russians better comply with environmental regulations involving waste oil and the Gowanus Canal.
+
+Paper Tiger has been [called](https://www.latimes.com/entertainment-arts/movies/story/2026-11-12/paper-tiger-review-adam-driver-miles-teller-scarlett-johansson-james-gray) [a](https://www.nytimes.com/2026/11/12/movies/paper-tiger-review-james-gray.html) [crime](https://www.hollywoodreporter.com/movies/movie-reviews/paper-tiger-review-scarlett-johansson-james-gray-1236596242/) [thriller](https://www.rogerebert.com/reviews/paper-tiger-james-gray-miles-teller-adam-driver-scarlett-johansson-film-review-2026), but you won't find too many thrills in its brisk, 114-minute runtime. The movie more sharply focuses on the drama that surrounds the Pearl family's brush-up with the Russian mob. These familial relationships - between two pairs of brothers, between husband and wife, and father and sons - that form the core of the story. What we see through the Pearl family is a complex tangle of hopes, irritations, resentments, loyalties, loves, and fears. It works together as a meditation on what our closest relationships require of us, and builds a conclusion that is both tragic and hopeful.
+
+It's particularly Gary and Irwin Pearl's (Driver and Teller, respectively) relationship that teases out the loyalty question. Gary, the elder brother, is a well-off retired NYPD officer that's transitioned to security consulting. He's slick and confident, with street smarts from his time in the force. He's admired and sometimes resented by others for his "Mr. Clean" reputation; one suspects that he's the kind of guy that lives for this kind of admiration. Irwin, on the other hand, the younger, is an engineer and family man. When the pair try to get their new business venture off the ground, they end up getting in some trouble with their would-be clients due to a combination of Gary's hubris and Irwin's naivety. Suddenly what could have been a new windfall for the two of them becomes a threat not only to them but Irwin's wife and sons as well. 
+
+The scenario sets up plenty of opportunities to explore the family ties under pressure. Irwin feels responsible for endangering his sons and wants to protect his wife Esther (Johansson) from the weight of knowing what they've experienced. Esther is experiencing an unexpected hardship of her own, forcing her to decide whether to bear its cost on her own or burden her husband with even more pain during a difficult season. Irwin and Gary both care for each other, but also harbor resentment for one another, as the situation worsens.
+
+These kind of conflicts are the building blocks of a great story, and *Paper Tiger* capitalizes on them in all the right ways. The movie rightly understands that the intricacies of environmental regulation (Esther calls it "your father's facts and figures"), the corruption of the police force, and the extensive influence of the Russian mob are not what's really interesting or compelling. Instead, it constantly returns to something that's relatable to everyone: how we live well together with the closest relationships God gives us.
+
+## Endnote
+
+I must confess that I missed the first few minutes of the movie. I was rushing to get back from a final for [[Knightsky|CSE 210]] that went long. When I walked into the theater, Gary was laying out some maps of the canal in Irwin's basement. 
