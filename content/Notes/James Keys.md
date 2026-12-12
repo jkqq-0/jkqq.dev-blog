@@ -6,7 +6,7 @@ draft: False
 
 Hi! My name is James Keys. I'm a Christian software developer trying to live a focused and faithful life. 
 
-I got my BS in Computer Science at [John Brown University](https://www.jbu.edu), a private Christian school in Northwest Arkansas. I'm currently a grad student at UC San Diego, getting my Master's in CS.
+I got my BS in Computer Science at [John Brown University](https://www.jbu.edu), a private Christian school in Northwest Arkansas. I'm currently a grad student at UC San Diego, getting my Master's in CSE.
 
 You can check out some of my projects on [Github](https://github.com/jkqq-0). Or read about them [[Projects|here]].
 
