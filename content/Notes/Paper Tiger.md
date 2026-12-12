@@ -1,4 +1,5 @@
 ---
+bluesky_post: https://bsky.app/profile/did:plc:y43p2nwdbct7n5zlegqjdhne/post/3n4ik3p5gij2v
 title: Paper Tiger
 tags:
   - movies
