@@ -12,6 +12,10 @@ interface ContentMetaOptions {
    */
   showReadingTime: boolean
   showComma: boolean
+  /**
+   * GitHub repo ("owner/name") and branch; when set, shows the edit count linked to the file's commit history
+   */
+  githubHistory?: { repo: string; branch: string }
 }
 
 const defaultOptions: ContentMetaOptions = {
@@ -40,6 +44,23 @@ export default ((opts?: Partial<ContentMetaOptions>) => {
           minutes: Math.ceil(minutes),
         })
         segments.push(<span>{displayedTime}</span>)
+      }
+
+      // edits = commits after the one that added the file
+      const edits = (fileData.gitHistory?.commits ?? 0) - 1
+      if (options.githubHistory && fileData.gitHistory && edits > 0) {
+        const { repo, branch } = options.githubHistory
+        const encodedPath = fileData.gitHistory.path.split("/").map(encodeURIComponent).join("/")
+        segments.push(
+          <a
+            class="external"
+            href={`https://github.com/${repo}/commits/${branch}/${encodedPath}`}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {edits === 1 ? "1 edit" : `${edits} edits`}
+          </a>,
+        )
       }
 
       return (

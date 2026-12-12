@@ -1,6 +1,8 @@
 import { PageLayout, SharedLayout } from "./quartz/cfg"
 import * as Component from "./quartz/components"
 
+const githubHistory = { repo: "jkqq-0/jkqq.dev-blog", branch: "v4" }
+
 // components shared across all pages
 export const sharedPageComponents: SharedLayout = {
   head: Component.Head(),
@@ -42,7 +44,7 @@ export const defaultContentPageLayout: PageLayout = {
     }),
     Component.ArticleTitle(),
     Component.ConditionalRender({
-      component: Component.ContentMeta(),
+      component: Component.ContentMeta({ githubHistory }),
         condition: (page) => page.fileData.slug !== "index",
     }),
     Component.TagList(),
@@ -71,7 +73,7 @@ export const defaultListPageLayout: PageLayout = {
     }),
     Component.Breadcrumbs(), 
     Component.ArticleTitle(), 
-    Component.ContentMeta(),
+    Component.ContentMeta({ githubHistory }),
   ],
   left: [
     // Component.PageTitle(),

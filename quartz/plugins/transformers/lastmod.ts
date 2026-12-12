@@ -1,4 +1,6 @@
 import fs from "fs"
+import { execFile } from "child_process"
+import { promisify } from "util"
 import { Repository } from "@napi-rs/simple-git"
 import { QuartzTransformerPlugin } from "../types"
 import path from "path"
@@ -38,6 +40,23 @@ function coerceDate(fp: string, d: any): Date {
 }
 
 type MaybeDate = undefined | string | number
+
+const execFileAsync = promisify(execFile)
+
+// all commits touching the file (following renames); the oldest is the one that added it
+async function getFileGitHistory(
+  cwd: string,
+  relativePath: string,
+): Promise<{ firstAdded: MaybeDate; commits: number }> {
+  const { stdout } = await execFileAsync(
+    "git",
+    ["log", "--follow", "--format=%at", "--", relativePath],
+    { cwd },
+  )
+  const timestamps = stdout.trim().split("\n").filter(Boolean)
+  const oldest = timestamps[timestamps.length - 1]
+  return { firstAdded: oldest ? Number(oldest) * 1000 : undefined, commits: timestamps.length }
+}
 export const CreatedModifiedDate: QuartzTransformerPlugin<Partial<Options>> = (userOpts) => {
   const opts = { ...defaultOptions, ...userOpts }
   return {
@@ -81,6 +100,11 @@ export const CreatedModifiedDate: QuartzTransformerPlugin<Partial<Options>> = (u
                 try {
                   const relativePath = path.relative(repositoryWorkdir, fullFp)
                   modified ||= await repo.getFileLatestModifiedDateAsync(relativePath)
+                  const history = await getFileGitHistory(repositoryWorkdir, relativePath)
+                  created ||= history.firstAdded
+                  if (history.commits > 0) {
+                    file.data.gitHistory = { path: relativePath, commits: history.commits }
+                  }
                 } catch {
                   console.log(
                     styleText(
@@ -110,6 +134,12 @@ declare module "vfile" {
       created: Date
       modified: Date
       published: Date
+    }
+    gitHistory?: {
+      // path relative to the repository root
+      path: string
+      // number of commits touching the file, including the one that added it
+      commits: number
     }
   }
 }
