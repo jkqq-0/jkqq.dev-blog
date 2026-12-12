@@ -1,5 +1,7 @@
 ---
 title: Knightsky
+tags:
+  - project
 ---
 I just finished my first quarter at UCSD as a MS student in the CSE department. I had the pleasure of taking [Thomas Powell's](https://bsky.app/profile/tpowell.bsky.social) CSE 210 Software Engineering course. My team and I developed a decentralized chess application called [Knightsky](https://knightsky.app). Try it out! You can sign in with your atproto DID (like a Bluesky handle) and send invite links to other handles! There's also local multiplayer and a bot game.
 
