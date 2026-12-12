@@ -43,19 +43,35 @@ type MaybeDate = undefined | string | number
 
 const execFileAsync = promisify(execFile)
 
-// all commits touching the file (following renames); the oldest is the one that added it
+// commit trailer marking automated commits (see scripts/bluesky-crosspost.ts) that shouldn't count as edits
+const botCommitTrailer = "Bluesky-Crosspost:"
+
+// all non-bot commits touching the file (following renames); the oldest is the one that added it
 async function getFileGitHistory(
   cwd: string,
   relativePath: string,
-): Promise<{ firstAdded: MaybeDate; commits: number }> {
+): Promise<{ firstAdded: MaybeDate; lastModified: MaybeDate; commits: number }> {
   const { stdout } = await execFileAsync(
     "git",
-    ["log", "--follow", "--format=%at", "--", relativePath],
+    [
+      "log",
+      "--follow",
+      "--invert-grep",
+      `--grep=^${botCommitTrailer}`,
+      "--format=%at",
+      "--",
+      relativePath,
+    ],
     { cwd },
   )
   const timestamps = stdout.trim().split("\n").filter(Boolean)
+  const newest = timestamps[0]
   const oldest = timestamps[timestamps.length - 1]
-  return { firstAdded: oldest ? Number(oldest) * 1000 : undefined, commits: timestamps.length }
+  return {
+    firstAdded: oldest ? Number(oldest) * 1000 : undefined,
+    lastModified: newest ? Number(newest) * 1000 : undefined,
+    commits: timestamps.length,
+  }
 }
 export const CreatedModifiedDate: QuartzTransformerPlugin<Partial<Options>> = (userOpts) => {
   const opts = { ...defaultOptions, ...userOpts }
@@ -99,8 +115,10 @@ export const CreatedModifiedDate: QuartzTransformerPlugin<Partial<Options>> = (u
               } else if (source === "git" && repo) {
                 try {
                   const relativePath = path.relative(repositoryWorkdir, fullFp)
-                  modified ||= await repo.getFileLatestModifiedDateAsync(relativePath)
                   const history = await getFileGitHistory(repositoryWorkdir, relativePath)
+                  modified ||=
+                    history.lastModified ??
+                    (await repo.getFileLatestModifiedDateAsync(relativePath))
                   created ||= history.firstAdded
                   if (history.commits > 0) {
                     file.data.gitHistory = { path: relativePath, commits: history.commits }

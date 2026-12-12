@@ -5,7 +5,12 @@ on:
 
 permissions:
   id-token: write   # Required for requesting the JWT
-  contents: read    # Required for actions/checkout
+  contents: write   # Required for actions/checkout and committing Bluesky post links
+
+# serialize deploys so two runs can't cross-post the same page
+concurrency:
+  group: deploy
+  cancel-in-progress: false
 
 jobs:
   deploy:
@@ -39,3 +44,28 @@ jobs:
 
       - name: Invalidate CloudFront  
         run: aws cloudfront create-invalidation --distribution-id ${{ secrets.CLOUDFRONT_DISTRIBUTION_ID }} --paths "/*"
+
+      - name: Cross-post new pages to Bluesky
+        env:
+          BSKY_IDENTIFIER: ${{ secrets.BSKY_IDENTIFIER }}
+          BSKY_APP_PASSWORD: ${{ secrets.BSKY_APP_PASSWORD }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # pick up post links recorded by earlier runs since this commit
+          git pull --rebase origin v4
+          npx tsx scripts/bluesky-crosspost.ts
+
+      # the trailer keeps this commit out of the edit count (quartz/plugins/transformers/lastmod.ts)
+      # pushes made with GITHUB_TOKEN don't trigger another deploy
+      - name: Commit Bluesky post links
+        if: ${{ !cancelled() }}
+        run: |
+          git add content
+          git diff --cached --quiet && exit 0
+          git commit -m "Record Bluesky cross-posts" -m "Bluesky-Crosspost: true"
+          for attempt in 1 2 3; do
+            git push origin HEAD:v4 && exit 0
+            git pull --rebase origin v4
+          done
+          exit 1
